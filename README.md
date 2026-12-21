@@ -1,5 +1,64 @@
 # TinyDesk App Builder 0.12.0
 
+## Self-driving car example: a car that learns to drive from you
+
+`examples/self_driving.json` is a game: a car on a winding road with rocks
+on it, and a neural network that learns to drive it from you. **Drive** and
+steer with the arrow keys (tap Left or Right to turn a little, hold it to
+turn fully; let go and the wheel is straight again): every moment becomes a
+sample, what the car senses and where you had the wheel. **Train** fits a small network (13 inputs, 32
+hidden, 5 wheel positions) to the samples in a fraction of a second on a PC.
+Then **AI** lets the network drive. When it goes wrong, steer: you take over
+until a second after your last key, what you did becomes new samples, and
+after a few corrections it trains again by itself. **Coach** drives with a
+few hand-written rules instead of you, to collect samples faster; it also
+says what it would do were the car elsewhere across the road, the moments a
+driver needs to learn but never drives into. The panel shows what the car
+senses (rays to the road's edges, its radar for rocks) and how sure the
+network is of each wheel position. Samples and the trained network are kept
+in a hidden `.SelfDriving` folder next to the app.
+
+The whole game is App Builder handlers: they `import nn` (and `math`,
+`random`, `array`) directly, with nothing to declare. It needs TinyDesk with
+the `nn` module; see the
+[Neural networks](https://tinydesk-project.github.io/#/shell/nn) page. In a
+test run, trained on five minutes of the coach's samples, the AI crashed
+about once in 20 seconds (the coach itself once in 40); corrections make it
+better, and your own driving makes it drive like you.
+
+## Handlers import TinyDesk's modules
+
+Handlers may import TinyDesk's own modules without declaring them: `tdui`,
+`time`, `machine`, `asyncio`, `nn`, `audio`, `math`, `random`, `json`, `gc`,
+`os`, `sys`, `struct`, `array`, `re`, `collections`, `micropython` and
+`tinydesk`.
+An export whose handlers import `nn` starts by checking for it and stops with
+"Update TinyDesk firmware: this app uses the nn module." on firmware without
+it. `audio` (sound, on newer TinyDesk) gets no check: an app tries it with
+`try: import audio` / `except ImportError:` and plays silently without it.
+**Export options → Application modules** is for your own `.py` modules,
+which the package carries.
+
+## Local AI example: a neural network in an app
+
+`examples/local_ai.json` is a chat window whose answers come from a small
+neural network trained on the device, with TinyDesk's `nn` module. Type a
+question and press Enter; when it is not sure, type the answer and press
+**Teach**, and it learns it in about a second and keeps it. It recognises
+which of about 30 topics a message is about (greetings, time and date,
+arithmetic, TinyDesk's keys and apps, jokes, and what you taught it); it
+does not write new text.
+
+The window and its handlers are ordinary App Builder parts. The brain is
+`examples/localai.py`, declared in **Export options → Application
+modules** (`localai`), so **Export app** packs it into the `.tdapp`; the
+handlers `import localai`, and `localai.py` imports `nn` (a module keeps
+the 600 lines of knowledge and text handling out of the handlers). It saves the
+trained model (`brain.bnn3`) and what you taught (`knowledge.json`) in a
+hidden `.LocalAI` folder next to the app. It needs TinyDesk with the `nn` module:
+the [Neural networks](https://tinydesk-project.github.io/#/shell/nn) page
+describes it and this example.
+
 ## Faster page focus
 
 Updated TinyDesk firmware reuses losslessly compressed RGB artwork across

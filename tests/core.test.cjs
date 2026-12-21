@@ -186,4 +186,13 @@ test('what saves also imports; files over a package are refused',()=>{
  d.assets=[1,2,3,4].map(i=>({name:'big'+i+'.ppm',data:'A'.repeat(5900000)}));
  refused(d,/at most 16 MiB/);T.parse(JSON.stringify(d));
 });
+test('handlers import firmware modules such as nn without declaring them',()=>{
+ const d=blank();d.handlers.learn={args:'',body:'import nn\nimport random, math\nnet = nn.Net(2).dense(1)\nprint(random.random(), math.pi, net)'};
+ d.windows[0].timers=[{kind:'every',ms:100,fn:'learn'}];accepted(d);
+ const py=T.generate(d);assert(py.includes('    import nn\nexcept ImportError:\n    raise OSError("Update TinyDesk firmware: this app uses the nn module.")'));
+ assert(py.indexOf('    import nn\n')<py.indexOf('def learn():'));assert.deepEqual(T.parse(py),T.parse(JSON.stringify(d)));
+ d.handlers.learn.body='from nn import Net\nNet(1)';accepted(d);assert(T.generate(d).includes('this app uses the nn module'));
+ d.handlers.learn.body='import nnx\nnnx.go()';refused(d,/declare application modules/);
+ d.handlers.learn.body='import json\njson.dumps(1)';accepted(d);assert(!T.generate(d).includes('this app uses the nn module'));
+});
 console.log('PASS: '+checks+' core checks (round trips, limits, pages, window gestures, FTP paths, exports).');

@@ -6,6 +6,24 @@ change between minor versions, but the apps it made keep running (see
 [COMPATIBILITY.md](COMPATIBILITY.md)). Each release's test record is in
 [VALIDATION.md](VALIDATION.md).
 
+## Unreleased
+
+* **Handlers import TinyDesk's modules:** besides `tdui`, `time`, `machine`
+  and `asyncio`, handlers may import `nn`, `audio`, `math`, `random`,
+  `json`, `gc`, `os`, `sys`, `struct`, `array`, `re`, `collections`,
+  `micropython` and `tinydesk` without declaring them (they used to be refused unless
+  declared, and a declared module must be a `.py` the package carries). An
+  export that imports `nn` checks for it at start and asks for a firmware
+  update when it is missing. **Export options** lists them.
+* **New example:** `examples/self_driving.json`, a game: a car on a winding
+  road learns to drive and dodge rocks from your driving (and a coach's),
+  with a neural network trained on the device. You correct it while it
+  drives, and it learns from that too. Its handlers `import nn` directly.
+* **New example:** `examples/local_ai.json` with `examples/localai.py`, a
+  chat window whose brain is a small neural network trained on the device
+  with TinyDesk's `nn` module; it learns answers you teach it. Needs
+  TinyDesk with `nn`.
+
 ## 0.13.0 (2026-11-11)
 
 * **Apps start faster:** an exported package checks its files once, then

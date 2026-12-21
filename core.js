@@ -6,6 +6,12 @@ const Fonts=typeof module!=='undefined'?require('./fonts.js'):root.TDFonts;
 const Communications=typeof module!=='undefined'?require('./communications.js'):root.TDCommunications;
 const TYPES=['label','button','checkbox','textbox','progress','list','canvas'];
 const EVENTS={window:{on_ready:'win',on_close:'win',on_key:'win, key',on_resize:'win, w, h'},label:{},button:{on_click:'button'},checkbox:{on_change:'box'},textbox:{on_enter:'textbox',on_change:'textbox'},progress:{},list:{on_select:'items',on_activate:'items'},canvas:{on_mouse:'cv, x, y, button, action'}};
+// Modules built into TinyDesk's firmware: handlers import them without
+// declaring them (Export options lists only modules packed into the app).
+// nn (neural networks, TinyDesk with bnn) gets a firmware check at start;
+// audio (sound, newer TinyDesk) is for apps to try: they fall back without it.
+const BUILTIN_MODULES=['tdui','time','machine','asyncio','nn','audio','math','random','json','gc','os','sys','struct','array','re','collections','micropython','tinydesk'];
+const importsNN=d=>Object.values(d.handlers).some(h=>/^\s*(?:import\s+(?:[\w.]+(?:\s+as\s+\w+)?\s*,\s*)*nn\b|from\s+nn\s+import\b)/m.test(h.body));
 const KEYWORDS=new Set(('False None True and as assert async await break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield').split(' '));
 const identifier=s=>typeof s==='string'&&/^[A-Za-z_][A-Za-z0-9_]*$/.test(s)&&!KEYWORDS.has(s);
 const bytes=s=>new TextEncoder().encode(s).length;
@@ -88,7 +94,7 @@ if(o.type==='canvas'){for(const p of o.paint){if(Pixels.isPixel(p)){Pixels.valid
 }
 const pageIds=new Set(w.pages.map(p=>p.id));if(w.pages.length<1||w.pages.length>16||pageIds.size!==w.pages.length||new Set(w.pages.map(p=>p.name)).size!==w.pages.length)error(w.name+': use 1–16 pages with unique names and IDs.');for(const p of w.pages){text(p.name,63,w.name+' page name');if(!p.name.trim())error(w.name+': page names cannot be empty.');}if(!pageIds.has(w.initialPage))error(w.name+': startup page does not exist.');for(const o of w.widgets){if(o.page!==null&&!pageIds.has(o.page))error(o.name+': page does not exist.');if(o.goToPage!==null&&(o.type!=='button'||!pageIds.has(o.goToPage)))error(o.name+': button page target does not exist.');}if(!Number.isInteger(w.tabs.row))error(w.name+': tab row must be an integer.');for(const o of pageTabs(w,d)){const r=rect(o,w,d),c=sizeOf(w,d);if(r.x+r.w>c.w||r.y<0||r.y>=c.h)error(w.name+': generated page tabs do not fit the chosen row.');}const visible=[...w.widgets,...pageTabs(w,d)].filter(o=>o.visible);for(let i=0;i<visible.length;i++)for(let j=i+1;j<visible.length;j++){const a=rect(visible[i],w,d),b=rect(visible[j],w,d);if((visible[i].page===null||visible[j].page===null||visible[i].page===visible[j].page)&&a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y)warnings.push(visible[i].name+' overlaps '+visible[j].name+'.');}
 for(const t of w.timers)if(!number(t.ms,1,2147483647))error(w.name+': timer interval must be 1–2,147,483,647 ms.');}
-for(const [n,h] of Object.entries(d.handlers)){name(n);for(const p of h.args.split(',').map(s=>s.trim()).filter(Boolean))if(!identifier(p)||p.length>32)error(n+': invalid handler parameter '+p);if(new Set(h.args.split(',').map(s=>s.trim())).size!==h.args.split(',').length)error(n+': duplicate handler parameters.');if(!/^([A-Za-z_][A-Za-z0-9_]*(, *)?)*$/.test(h.args))error(n+': invalid handler parameters.');if(!h.body.trim())error(n+': handler body is empty.');const imports=[...h.body.matchAll(/^\s*(?:import\s+([^\n]+)|from\s+(\w+)\s+import)/gm)];for(const m of imports){const modules=m[2]?[m[2]]:m[1].split(',').map(s=>s.trim().split(/\s/)[0]);if(modules.some(s=>!['tdui','time','machine','asyncio',...(d.modules||[])].includes(s)))error(n+': declare application modules in Export options before importing them.');}if(/\x00|\r/.test(h.body))error(n+': handler contains invalid control characters.');if(/:=/.test(h.body))error(n+': use plain MicroPython syntax without walrus operators.');
+for(const [n,h] of Object.entries(d.handlers)){name(n);for(const p of h.args.split(',').map(s=>s.trim()).filter(Boolean))if(!identifier(p)||p.length>32)error(n+': invalid handler parameter '+p);if(new Set(h.args.split(',').map(s=>s.trim())).size!==h.args.split(',').length)error(n+': duplicate handler parameters.');if(!/^([A-Za-z_][A-Za-z0-9_]*(, *)?)*$/.test(h.args))error(n+': invalid handler parameters.');if(!h.body.trim())error(n+': handler body is empty.');const imports=[...h.body.matchAll(/^\s*(?:import\s+([^\n]+)|from\s+(\w+)\s+import)/gm)];for(const m of imports){const modules=m[2]?[m[2]]:m[1].split(',').map(s=>s.trim().split(/\s/)[0]);if(modules.some(s=>![...BUILTIN_MODULES,...(d.modules||[])].includes(s)))error(n+': declare application modules in Export options before importing them.');}if(/\x00|\r/.test(h.body))error(n+': handler contains invalid control characters.');if(/:=/.test(h.body))error(n+': use plain MicroPython syntax without walrus operators.');
 // Literal dialogs can be checked offline; arbitrary runtime expressions cannot.
 for(const m of h.body.matchAll(/tdui\.(msgbox|confirm|inputbox)\(\s*("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')\s*,\s*("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')/g)){const literal=s=>s.slice(1,-1).replace(/\\n/g,'\n');if(bytes(literal(m[2]))>31)error(n+': dialog title exceeds 31 bytes.');if(bytes(literal(m[3]))>1024)error(n+': dialog message exceeds 1,024 bytes.');}
 if(/tdui\.(msgbox|confirm|inputbox|menu)\s*\(/.test(h.body))warnings.push(n+': keep runtime messages ≤1,024 bytes and menus ≤20 items; dynamic expressions require board testing.');}
@@ -145,7 +151,7 @@ function handlerUsage(d){
 }
 function missingReferences(d,handler){
     const body=codeTokens(handler.body);
-    const known=new Set(['tdui','time','machine','asyncio','self','cls',
+    const known=new Set([...BUILTIN_MODULES,'self','cls',
         ...Object.keys(d.handlers),...handler.args.split(/\s*,\s*/),
         ...d.windows.flatMap(w=>[w.name,...w.widgets.map(o=>o.name)])]);
     for(const h of Object.values(d.handlers))for(const m of codeTokens(h.body).matchAll(/\bglobal\s+([A-Za-z_][\w, ]*)/g))for(const n of m[1].split(',').map(s=>s.trim()))known.add(n);
@@ -198,6 +204,7 @@ function generate(input,overrides={}){
         '    raise OSError("Update TinyDesk firmware: this app uses the tdapp library.")',
         'if tdapp.VERSION < '+TDAPP_NEEDS+':','    raise OSError("Update TinyDesk firmware for tdapp '+TDAPP_NEEDS.slice(1,-1).replace(', ','.')+'.")',
         'canvas_page = tdapp.canvas_page');
+    if(importsNN(d))lines.push('try:','    import nn','except ImportError:','    raise OSError("Update TinyDesk firmware: this app uses the nn module.")');
     const communicationRuntime=library?'':Communications.preamble(d);if(communicationRuntime)lines.push(communicationRuntime);
     const fontRef=p=>p.font?'_td_font_'+fonts.findIndex(f=>f.path===p.font.path):null;
     if(fonts.length)lines.push('if not hasattr(tdui, "Font"):', '    raise OSError("Update TinyDesk firmware for generated bitmap fonts.")');
@@ -743,7 +750,7 @@ function pathParts(value){
     for(const name of normalizeBoardPath(value).slice(1).split('/').filter(Boolean)){path+='/'+name;parts.push({name,path});}
     return parts;
 }
-const api={TYPES,EVENTS,identifier,bytes,py,clone,widget,windowModel,initial,sizeOf,rect,usage,
+const api={TYPES,EVENTS,BUILTIN_MODULES,identifier,bytes,py,clone,widget,windowModel,initial,sizeOf,rect,usage,
     validate,generate,parse,normalize,pagesOf,optionsOf,pageTabs,handlerUsage,missingReferences,renameReferences,
     windowFrame,moveWindow,resizeWindow,beginWindowDrag,updateWindowDrag,finishWindowDrag,
     parseFTPListLine,normalizeBoardPath,pathParts,bigLayout,canvasGroups,BIG_FONT,Pixels};

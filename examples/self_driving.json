@@ -1,0 +1,639 @@
+{
+  "version": 1,
+  "name": "self_driving",
+  "screen": {
+    "w": 80,
+    "h": 25
+  },
+  "board": 2000,
+  "theme": "dark",
+  "options": {
+    "embedDesign": true,
+    "keepUnusedHandlers": false
+  },
+  "knownNames": [],
+  "windows": [
+    {
+      "id": "window_1",
+      "name": "win",
+      "title": "Self-Driving Car",
+      "w": 74,
+      "h": 22,
+      "x": null,
+      "y": null,
+      "resizable": false,
+      "fullscreen": false,
+      "events": {
+        "on_ready": "start",
+        "on_key": "key",
+        "on_close": "closing"
+      },
+      "timers": [
+        {
+          "kind": "every",
+          "ms": 50,
+          "fn": "tick"
+        }
+      ],
+      "pages": [
+        {
+          "id": "main",
+          "name": "Main"
+        }
+      ],
+      "initialPage": "main",
+      "tabs": {
+        "enabled": false,
+        "row": -1
+      },
+      "widgets": [
+        {
+          "id": "road",
+          "type": "canvas",
+          "name": "road",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 22,
+          "text": "",
+          "checked": false,
+          "secret": false,
+          "value": 65,
+          "fg": -1,
+          "bg": -1,
+          "visible": true,
+          "events": {},
+          "page": "main",
+          "goToPage": null,
+          "items": [
+            "First item",
+            "Second item",
+            "Third item"
+          ],
+          "paint": []
+        },
+        {
+          "id": "title",
+          "type": "label",
+          "name": "title",
+          "x": 46,
+          "y": 0,
+          "w": 27,
+          "h": 4,
+          "text": "SELF-DRIVING CAR",
+          "checked": false,
+          "secret": false,
+          "value": 65,
+          "fg": 226,
+          "bg": -1,
+          "visible": true,
+          "events": {},
+          "page": "main",
+          "goToPage": null,
+          "items": [
+            "First item",
+            "Second item",
+            "Third item"
+          ],
+          "paint": []
+        },
+        {
+          "id": "mode_label",
+          "type": "label",
+          "name": "mode_label",
+          "x": 46,
+          "y": 1,
+          "w": 27,
+          "h": 4,
+          "text": "YOU DRIVE - recording",
+          "checked": false,
+          "secret": false,
+          "value": 65,
+          "fg": 231,
+          "bg": -1,
+          "visible": true,
+          "events": {},
+          "page": "main",
+          "goToPage": null,
+          "items": [
+            "First item",
+            "Second item",
+            "Third item"
+          ],
+          "paint": []
+        },
+        {
+          "id": "dist_label",
+          "type": "label",
+          "name": "dist_label",
+          "x": 46,
+          "y": 3,
+          "w": 27,
+          "h": 4,
+          "text": "Distance 0  Best 0",
+          "checked": false,
+          "secret": false,
+          "value": 65,
+          "fg": -1,
+          "bg": -1,
+          "visible": true,
+          "events": {},
+          "page": "main",
+          "goToPage": null,
+          "items": [
+            "First item",
+            "Second item",
+            "Third item"
+          ],
+          "paint": []
+        },
+        {
+          "id": "crash_label",
+          "type": "label",
+          "name": "crash_label",
+          "x": 46,
+          "y": 4,
+          "w": 27,
+          "h": 4,
+          "text": "Crashes 0  Samples 0",
+          "checked": false,
+          "secret": false,
+          "value": 65,
+          "fg": -1,
+          "bg": -1,
+          "visible": true,
+          "events": {},
+          "page": "main",
+          "goToPage": null,
+          "items": [
+            "First item",
+            "Second item",
+            "Third item"
+          ],
+          "paint": []
+        },
+        {
+          "id": "data_label",
+          "type": "label",
+          "name": "data_label",
+          "x": 46,
+          "y": 5,
+          "w": 27,
+          "h": 4,
+          "text": "Left 0  Str 0  Right 0",
+          "checked": false,
+          "secret": false,
+          "value": 65,
+          "fg": -1,
+          "bg": -1,
+          "visible": true,
+          "events": {},
+          "page": "main",
+          "goToPage": null,
+          "items": [
+            "First item",
+            "Second item",
+            "Third item"
+          ],
+          "paint": []
+        },
+        {
+          "id": "model_label",
+          "type": "label",
+          "name": "model_label",
+          "x": 46,
+          "y": 6,
+          "w": 27,
+          "h": 4,
+          "text": "No network: drive, Train",
+          "checked": false,
+          "secret": false,
+          "value": 65,
+          "fg": 226,
+          "bg": -1,
+          "visible": true,
+          "events": {},
+          "page": "main",
+          "goToPage": null,
+          "items": [
+            "First item",
+            "Second item",
+            "Third item"
+          ],
+          "paint": []
+        },
+        {
+          "id": "eyes_label",
+          "type": "label",
+          "name": "eyes_label",
+          "x": 46,
+          "y": 8,
+          "w": 27,
+          "h": 4,
+          "text": "Road rays   Rock Steering",
+          "checked": false,
+          "secret": false,
+          "value": 65,
+          "fg": 244,
+          "bg": -1,
+          "visible": true,
+          "events": {},
+          "page": "main",
+          "goToPage": null,
+          "items": [
+            "First item",
+            "Second item",
+            "Third item"
+          ],
+          "paint": []
+        },
+        {
+          "id": "sensors",
+          "type": "canvas",
+          "name": "sensors",
+          "x": 46,
+          "y": 9,
+          "w": 26,
+          "h": 4,
+          "text": "",
+          "checked": false,
+          "secret": false,
+          "value": 65,
+          "fg": -1,
+          "bg": -1,
+          "visible": true,
+          "events": {},
+          "page": "main",
+          "goToPage": null,
+          "items": [
+            "First item",
+            "Second item",
+            "Third item"
+          ],
+          "paint": []
+        },
+        {
+          "id": "drive_button",
+          "type": "button",
+          "name": "drive_button",
+          "x": 46,
+          "y": 14,
+          "w": 18,
+          "h": 4,
+          "text": "Drive",
+          "checked": false,
+          "secret": false,
+          "value": 65,
+          "fg": -1,
+          "bg": -1,
+          "visible": true,
+          "events": {
+            "on_click": "drive_clicked"
+          },
+          "page": "main",
+          "goToPage": null,
+          "items": [
+            "First item",
+            "Second item",
+            "Third item"
+          ],
+          "paint": []
+        },
+        {
+          "id": "ai_button",
+          "type": "button",
+          "name": "ai_button",
+          "x": 55,
+          "y": 14,
+          "w": 18,
+          "h": 4,
+          "text": "AI",
+          "checked": false,
+          "secret": false,
+          "value": 65,
+          "fg": -1,
+          "bg": -1,
+          "visible": true,
+          "events": {
+            "on_click": "ai_clicked"
+          },
+          "page": "main",
+          "goToPage": null,
+          "items": [
+            "First item",
+            "Second item",
+            "Third item"
+          ],
+          "paint": []
+        },
+        {
+          "id": "train_button",
+          "type": "button",
+          "name": "train_button",
+          "x": 61,
+          "y": 14,
+          "w": 18,
+          "h": 4,
+          "text": "Train",
+          "checked": false,
+          "secret": false,
+          "value": 65,
+          "fg": -1,
+          "bg": -1,
+          "visible": true,
+          "events": {
+            "on_click": "train_clicked"
+          },
+          "page": "main",
+          "goToPage": null,
+          "items": [
+            "First item",
+            "Second item",
+            "Third item"
+          ],
+          "paint": []
+        },
+        {
+          "id": "coach_button",
+          "type": "button",
+          "name": "coach_button",
+          "x": 46,
+          "y": 16,
+          "w": 18,
+          "h": 4,
+          "text": "Coach",
+          "checked": false,
+          "secret": false,
+          "value": 65,
+          "fg": -1,
+          "bg": -1,
+          "visible": true,
+          "events": {
+            "on_click": "coach_clicked"
+          },
+          "page": "main",
+          "goToPage": null,
+          "items": [
+            "First item",
+            "Second item",
+            "Third item"
+          ],
+          "paint": []
+        },
+        {
+          "id": "forget_button",
+          "type": "button",
+          "name": "forget_button",
+          "x": 55,
+          "y": 16,
+          "w": 18,
+          "h": 4,
+          "text": "Forget",
+          "checked": false,
+          "secret": false,
+          "value": 65,
+          "fg": -1,
+          "bg": -1,
+          "visible": true,
+          "events": {
+            "on_click": "forget_clicked"
+          },
+          "page": "main",
+          "goToPage": null,
+          "items": [
+            "First item",
+            "Second item",
+            "Third item"
+          ],
+          "paint": []
+        },
+        {
+          "id": "help1",
+          "type": "label",
+          "name": "help1",
+          "x": 46,
+          "y": 18,
+          "w": 27,
+          "h": 4,
+          "text": "Tap/hold Left Right: steer",
+          "checked": false,
+          "secret": false,
+          "value": 65,
+          "fg": 244,
+          "bg": -1,
+          "visible": true,
+          "events": {},
+          "page": "main",
+          "goToPage": null,
+          "items": [
+            "First item",
+            "Second item",
+            "Third item"
+          ],
+          "paint": []
+        },
+        {
+          "id": "help2",
+          "type": "label",
+          "name": "help2",
+          "x": 46,
+          "y": 19,
+          "w": 27,
+          "h": 4,
+          "text": "AI mode: steer to correct",
+          "checked": false,
+          "secret": false,
+          "value": 65,
+          "fg": 244,
+          "bg": -1,
+          "visible": true,
+          "events": {},
+          "page": "main",
+          "goToPage": null,
+          "items": [
+            "First item",
+            "Second item",
+            "Third item"
+          ],
+          "paint": []
+        },
+        {
+          "id": "help3",
+          "type": "label",
+          "name": "help3",
+          "x": 46,
+          "y": 20,
+          "w": 27,
+          "h": 4,
+          "text": "1 you 2 AI C coach T train",
+          "checked": false,
+          "secret": false,
+          "value": 65,
+          "fg": 244,
+          "bg": -1,
+          "visible": true,
+          "events": {},
+          "page": "main",
+          "goToPage": null,
+          "items": [
+            "First item",
+            "Second item",
+            "Third item"
+          ],
+          "paint": []
+        },
+        {
+          "id": "help4",
+          "type": "label",
+          "name": "help4",
+          "x": 46,
+          "y": 21,
+          "w": 27,
+          "h": 4,
+          "text": "P pause  R new road",
+          "checked": false,
+          "secret": false,
+          "value": 65,
+          "fg": 244,
+          "bg": -1,
+          "visible": true,
+          "events": {},
+          "page": "main",
+          "goToPage": null,
+          "items": [
+            "First item",
+            "Second item",
+            "Third item"
+          ],
+          "paint": []
+        }
+      ]
+    }
+  ],
+  "handlers": {
+    "start": {
+      "args": "win",
+      "body": "global nn, random, math, W, H, CAR_Y, CAR_W, CAR_H, OB_W, OB_H, RANGE\nglobal RAYS, INPUTS, MAXS, DELAY, TAKEOVER, STEERS, buf, eye_buf, colors\nglobal xs, ys, count\nglobal net, mode, steer, override, pending, corrections, paused\nglobal key_dir, key_last, key_held, TAP, HOLD\nglobal crashes, best, trained_acc, frame, ready, folder, ai_probs, cur\nglobal rows_of\nimport nn\nimport random\nimport math\nimport gc\nW, H = road.pwidth, road.pheight\nCAR_W, CAR_H = 4, 7\nCAR_Y = H - CAR_H - 2\nOB_W, OB_H = 6, 4\nRANGE = 34\nRAYS = []\nfor deg in (-90, -50, -20, 0, 20, 50, 90):\n    a = math.radians(deg)\n    RAYS.append((math.sin(a), -math.cos(a)))\nINPUTS = len(RAYS) + 6\ngc.collect()\nMAXS = 1500 if gc.mem_free() > 400000 else 500\nDELAY = 14\n# The steering wheel's five positions, in pixels a frame.\nSTEERS = (-1.0, -0.4, 0.0, 0.4, 1.0)\nTAKEOVER = 20\n# Steering keys: a terminal tells key presses, not releases. A held key\n# repeats, after the keyboard's delay (about half a second). A tap turns\n# the wheel a little for TAP frames; repeats turn it fully until they\n# stop for HOLD frames. Then it is straight again.\nTAP = 12\nHOLD = 3\nkey_dir = 0\nkey_last = 0\nkey_held = False\nbuf = bytearray(W * H)\neye_buf = bytearray(sensors.pwidth * sensors.pheight)\nrgb = tdui.rgb\n# Colours the terminal's 256 have exactly, so none turns grey.\ncolors = {\n    \"grass\": (rgb(0, 135, 0), rgb(0, 95, 0)),\n    \"road\": rgb(68, 68, 68),\n    \"kerb\": (rgb(215, 0, 0), rgb(238, 238, 238)),\n    \"line\": rgb(238, 238, 238),\n    \"you\": rgb(0, 135, 255),\n    \"ai\": rgb(255, 175, 0),\n    \"coach\": rgb(175, 95, 255),\n    \"crash\": rgb(255, 0, 0),\n    \"rock\": rgb(175, 135, 95),\n    \"rock2\": rgb(135, 95, 0),\n    \"ray\": rgb(255, 255, 95),\n    \"near\": rgb(255, 95, 95),\n    \"panel\": rgb(28, 28, 28),\n    \"far\": rgb(95, 215, 95),\n    \"pick\": rgb(255, 175, 0),\n    \"dim\": rgb(88, 88, 88),\n}\nxs = None\nys = None\ncount = 0\nnet = None\ntrained_acc = 0\nmode = \"you\"\nsteer = 2\noverride = 0\npending = []\ncorrections = 0\npaused = False\ncrashes = 0\nbest = 0\nframe = 0\nai_probs = None\ncur = None\n# Rows of one colour, to copy into the picture a slice at a time.\nrows_of = {}\nfor name in (\"road\", \"panel\"):\n    rows_of[name] = memoryview(bytes([colors[name]]) * W)\nfor i in (0, 1):\n    rows_of[\"grass%d\" % i] = memoryview(bytes([colors[\"grass\"][i]]) * W)\nfolder = data_folder()\nnew_store()\nload_all()\nnew_road()\nready = True\nshow_status()\nrender(False)"
+    },
+    "data_folder": {
+      "args": "",
+      "body": "import os\nhere = os.getcwd()\nparts = [p for p in here.split(\"/\") if p and not p.startswith(\".tdapp-\")]\npath = \"/\" + \"/\".join(parts) + \"/.SelfDriving\"\ntry:\n    os.mkdir(path)\nexcept OSError:\n    pass\nreturn path"
+    },
+    "new_store": {
+      "args": "",
+      "body": "global xs, ys, count\nfrom array import array\n# MicroPython makes an array from raw bytes: MAXS samples of zeros.\nxs = array(\"f\", bytes(4 * MAXS * INPUTS))\nys = bytearray(MAXS)\ncount = 0"
+    },
+    "new_road": {
+      "args": "",
+      "body": "global rows, cen, half, want_half, drift, rocks, gap, distance, car_x\nglobal crash_timer, phase\ncen = W / 2\nhalf = 16.0\nwant_half = 16.0\ndrift = 0.0\nrows = [(cen, half)] * H\nrocks = []\ngap = 30\ndistance = 0\nphase = 0\ncrash_timer = 0\ncar_x = cen - CAR_W / 2"
+    },
+    "next_row": {
+      "args": "",
+      "body": "global cen, half, want_half, drift\ndrift += random.uniform(-0.07, 0.07)\nif cen - half < 8:\n    drift += 0.04\nif cen + half > W - 8:\n    drift -= 0.04\ndrift = max(-0.55, min(0.55, drift))\ncen = max(half + 3, min(W - half - 3, cen + drift))\nif random.random() < 0.01:\n    want_half = random.uniform(12, 19)\nhalf += (want_half - half) * 0.05\nreturn (cen, half)"
+    },
+    "scroll": {
+      "args": "",
+      "body": "global gap, distance, phase\nrows.pop()\nrows.insert(0, next_row())\nphase += 1\ndistance += 1\nfor r in rocks:\n    r[1] += 1\nwhile rocks and rocks[0][1] >= H:\n    rocks.pop(0)\ngap -= 1\nif gap <= 0 and random.random() < 0.08:\n    c, h = rows[0]\n    x = random.uniform(c - h + 3, c + h - 3 - OB_W)\n    rocks.append([int(x) & ~1, -OB_H])\n    gap = random.randint(16, 30)"
+    },
+    "sense": {
+      "args": "",
+      "body": "x0 = car_x + CAR_W / 2\ny0 = CAR_Y + CAR_H // 2\nout = []\nfor dx, dy in RAYS:\n    d = 2\n    while d < RANGE:\n        px = x0 + dx * d\n        py = y0 + dy * d\n        if py < 0:\n            d = RANGE\n            break\n        c, h = rows[int(py)]\n        if px < c - h or px >= c + h:\n            break\n        d += 2\n    out.append(min(d, RANGE) / RANGE)\nseen = []\nfor rx, ry in rocks:\n    ahead = CAR_Y - (ry + OB_H)\n    if -OB_H - CAR_H < ahead < RANGE:\n        seen.append((max(0, ahead) / RANGE, (rx + OB_W / 2 - x0) / 16))\nseen.sort()\nfor k in range(2):\n    if k < len(seen):\n        out.append(seen[k][0])\n        out.append(max(-1.0, min(1.0, seen[k][1])))\n    else:\n        out.append(1.0)\n        out.append(0.0)\nc, h = rows[CAR_Y]\nout.append(max(-1.0, min(1.0, (x0 - c) / h)))\nahead = rows[CAR_Y - 16][0] - c\nout.append(max(-1.0, min(1.0, ahead / 8)))\nreturn out"
+    },
+    "crashed": {
+      "args": "",
+      "body": "for y in range(CAR_Y, CAR_Y + CAR_H):\n    c, h = rows[y]\n    if car_x < c - h or car_x + CAR_W > c + h:\n        return True\nfor rx, ry in rocks:\n    if rx < car_x + CAR_W and car_x < rx + OB_W and ry < CAR_Y + CAR_H and CAR_Y < ry + OB_H:\n        return True\nreturn False"
+    },
+    "imagine": {
+      "args": "",
+      "body": "global car_x\nreal = car_x\ncar_x = real + random.uniform(-12, 12)\nif not crashed():\n    s = sense()\n    keep(s, coach_action(s))\ncar_x = real"
+    },
+    "coach_action": {
+      "args": "s",
+      "body": "x0 = car_x + CAR_W / 2\naim = rows[CAR_Y - 6][0]\nfor rx, ry in sorted(rocks, key=lambda r: -r[1]):\n    if ry > CAR_Y + CAR_H or ry + OB_H < CAR_Y - RANGE:\n        continue\n    lo = rx - CAR_W / 2 - 2\n    hi = rx + OB_W + CAR_W / 2 + 2\n    if lo < aim < hi or lo < x0 < hi:\n        c, h = rows[max(0, ry)]\n        left_ok = lo > c - h + 3\n        right_ok = hi < c + h - 3\n        if left_ok and (not right_ok or x0 - lo < hi - x0):\n            aim = lo\n        else:\n            aim = hi\n        break\nwant = (aim - x0) * 0.3\nbest = 0\nfor i in range(5):\n    if abs(STEERS[i] - want) < abs(STEERS[best] - want):\n        best = i\nreturn best"
+    },
+    "ai_choice": {
+      "args": "p",
+      "body": "left = p[0] + p[1]\nright = p[3] + p[4]\nif p[2] >= 0.5:\n    return 2\nif left > right:\n    return 0 if p[0] > p[1] else 1\nreturn 4 if p[4] > p[3] else 3"
+    },
+    "record": {
+      "args": "s, act",
+      "body": "pending.append((s, act))\nif len(pending) > DELAY:\n    keep(*pending.pop(0))"
+    },
+    "keep": {
+      "args": "s, act",
+      "body": "global count\nif count < MAXS:\n    i = count\n    count += 1\nelse:\n    i = random.randrange(MAXS)\no = i * INPUTS\nfor j in range(INPUTS):\n    xs[o + j] = s[j]\nys[i] = act"
+    },
+    "flush": {
+      "args": "",
+      "body": "while pending:\n    keep(*pending.pop(0))"
+    },
+    "tick": {
+      "args": "",
+      "body": "global car_x, crash_timer, crashes, best, override, frame, corrections\nglobal ai_probs, steer, cur\nif not globals().get(\"ready\") or paused:\n    return\nframe += 1\nwheel()\nif crash_timer:\n    crash_timer -= 1\n    if crash_timer == 0:\n        new_road()\n        straighten()\n        show_status()\n    render(False)\n    return\ns = cur = sense()\nai_probs = None\nmove = None\nif mode == \"you\":\n    act = steer\n    record(s, act)\nelif mode == \"coach\":\n    act = coach_action(s)\n    record(s, act)\n    imagine()\nelif override > 0:\n    override -= 1\n    act = steer\n    record(s, act)\n    corrections += 1\nelif net:\n    ai_probs = net.predict(s)\n    act = ai_choice(ai_probs)\nelse:\n    act = 2\nif move is None:\n    move = STEERS[act]\ncar_x += move\nscroll()\nif crashed():\n    crashes += 1\n    best = max(best, distance)\n    if mode == \"ai\":\n        flush()\n    else:\n        pending.clear()\n    crash_timer = 20\n    render(True)\n    show_status()\n    return\nif mode == \"ai\" and corrections >= 60 and override == 0:\n    corrections = 0\n    flush()\n    train(6)\nrender(False)\ndraw_eyes(s, act)\nif frame % 10 == 0:\n    show_status()"
+    },
+    "render": {
+      "args": "crash",
+      "body": "b = buf\nk1, k2 = colors[\"kerb\"]\nroad_row = rows_of[\"road\"]\nline_c = colors[\"line\"]\nfor y in range(H):\n    c, h = rows[y]\n    o = y * W\n    stripe = (y - phase) >> 2 & 1\n    g = rows_of[\"grass%d\" % stripe]\n    l = max(0, int(c - h))\n    r = min(W, int(c + h))\n    b[o:o + l] = g[:l]\n    b[o + l:o + r] = road_row[:r - l]\n    b[o + r:o + W] = g[:W - r]\n    k = k1 if (y - phase) >> 1 & 1 else k2\n    b[o + l] = b[o + l + 1] = k\n    b[o + r - 1] = b[o + r - 2] = k\n    if stripe:\n        m = o + (int(c) & ~1)\n        b[m] = b[m + 1] = line_c\nfor rx, ry in rocks:\n    for y in range(max(0, ry), min(H, ry + OB_H)):\n        o = y * W\n        col = colors[\"rock\"] if y - ry < 2 else colors[\"rock2\"]\n        for x in range(max(0, rx), min(W, rx + OB_W)):\n            b[o + x] = col\ncar = colors[\"crash\"] if crash else colors[mode]\ncx = int(car_x) & ~1\nfor y in range(CAR_Y, CAR_Y + CAR_H):\n    o = y * W\n    for x in range(max(0, cx), min(W, cx + CAR_W)):\n        b[o + x] = car\nif cur and not crash:\n    x0 = car_x + CAR_W / 2\n    for (dx, dy), d in zip(RAYS, cur):\n        px = int(x0 + dx * d * RANGE) & ~1\n        py = int(CAR_Y + CAR_H // 2 + dy * d * RANGE)\n        if 0 <= px < W - 1 and 0 <= py < H:\n            col = colors[\"near\"] if d < 0.4 else colors[\"ray\"]\n            b[py * W + px] = b[py * W + px + 1] = col\nroad.pixels(0, 0, W, H, b)"
+    },
+    "draw_eyes": {
+      "args": "s, act",
+      "body": "if frame % 2:\n    return\nw = sensors.pwidth\nh = sensors.pheight\nb = eye_buf\npanel = rows_of[\"panel\"]\nfor y in range(h):\n    b[y * w:(y + 1) * w] = panel[:w]\nn = len(RAYS)\nfor i in range(n + 2):\n    if i < n:\n        d = s[i]\n        col = colors[\"near\"] if d < 0.3 else colors[\"far\"]\n        x = 1 + i * 3\n    else:\n        d = s[n + 2 * (i - n)]      # the radar: a rock, the nearer the taller\n        col = colors[\"rock\"]\n        d = 1 - d if d < 1 else 0\n        x = 24 + (i - n) * 3\n    v = int(d * h + 0.5)\n    for y in range(h - v, h):\n        o = y * w + x\n        b[o] = b[o + 1] = col\nprobs = ai_probs or [1.0 if a == act else 0.0 for a in range(5)]\nfor a in range(5):\n    v = max(1, int(probs[a] * h + 0.5))\n    col = colors[\"pick\"] if a == act else colors[\"dim\"]\n    for y in range(h - v, h):\n        o = y * w + 32 + a * 4\n        b[o] = b[o + 1] = col\nsensors.pixels(0, 0, w, h, b)"
+    },
+    "show_status": {
+      "args": "",
+      "body": "names = {\"you\": \"YOU DRIVE - recording\", \"ai\": \"AI DRIVES - steer to teach\",\n         \"coach\": \"COACH DRIVES - recording\"}\nmode_label.text = \"PAUSED (P)\" if paused else names[mode]\ndist_label.text = \"Distance %d  Best %d\" % (distance, max(best, distance))\ncrash_label.text = \"Crashes %d  Samples %d\" % (crashes, count + len(pending))\nn = [0, 0, 0, 0, 0]\nfor i in range(count):\n    n[ys[i]] += 1\ndata_label.text = \"Left %d Str %d Right %d\" % (n[0] + n[1], n[2], n[3] + n[4])\nif net:\n    model_label.text = \"Net %d-32-5: %d%% like you\" % (INPUTS, trained_acc)\nelse:\n    model_label.text = \"No network: drive, Train\""
+    },
+    "train": {
+      "args": "epochs",
+      "body": "global net, trained_acc\nif count < 30:\n    model_label.text = \"Drive more (30 samples)\"\n    return\nif net is None:\n    nn.seed(1)\n    net = nn.Net(INPUTS).dense(32, \"relu\").dense(5, \"softmax\").loss(\"cross_entropy\")\n    epochs = max(epochs, 100)\nx = memoryview(xs)[:count * INPUTS]\ny = memoryview(ys)[:count]      # a class (wheel position) a sample\nnet.fit(x, y, epochs=epochs, batch=16, lr=0.02, opt=\"adam\")\ntrained_acc = int(net.accuracy(x, y) * 100 + 0.5)\nsave_all()\nshow_status()"
+    },
+    "save_all": {
+      "args": "",
+      "body": "import struct\ntry:\n    if net:\n        net.save(folder + \"/car.bnn3\")\n    with open(folder + \"/samples.bin\", \"wb\") as f:\n        f.write(struct.pack(\"<HHH\", count, MAXS, INPUTS))\n        f.write(xs)\n        f.write(ys)\nexcept OSError:\n    pass"
+    },
+    "load_all": {
+      "args": "",
+      "body": "global net, count, trained_acc\nimport struct\ntry:\n    with open(folder + \"/samples.bin\", \"rb\") as f:\n        n, cap, width = struct.unpack(\"<HHH\", f.read(6))\n        if cap == MAXS and width == INPUTS:\n            f.readinto(xs)\n            f.readinto(ys)\n            count = n\nexcept (OSError, ValueError):\n    count = 0\ntry:\n    net = nn.load(folder + \"/car.bnn3\")\n    if net.inputs != INPUTS or count == 0:\n        net = None\n    else:\n        x = memoryview(xs)[:count * INPUTS]\n        trained_acc = int(net.accuracy(x, memoryview(ys)[:count]) * 100 + 0.5)\nexcept (OSError, ValueError):\n    net = None"
+    },
+    "set_mode": {
+      "args": "m",
+      "body": "global mode, override, corrections\nflush()\nif m == \"ai\" and net is None:\n    train(30)\n    if net is None:\n        return\nmode = m\nstraighten()\noverride = 0\ncorrections = 0\nshow_status()"
+    },
+    "straighten": {
+      "args": "",
+      "body": "global steer, key_dir\nkey_dir = 0\nsteer = 2"
+    },
+    "wheel": {
+      "args": "",
+      "body": "global steer, key_dir\nif key_dir and frame - key_last > (HOLD if key_held else TAP):\n    key_dir = 0\nsteer = 2 + key_dir * (2 if key_held else 1)"
+    },
+    "key": {
+      "args": "win, key",
+      "body": "global override, paused, key_dir, key_last, key_held\nk = key.lower()\nd = None\nif k in (\"left\", \"a\"):\n    d = -1\nelif k in (\"right\", \"d\"):\n    d = 1\nelif k in (\"up\", \"down\", \"w\", \"s\"):\n    d = 0\nif d is not None:\n    if mode == \"ai\":\n        override = TAKEOVER\n    if d == 0:\n        straighten()\n        return\n    key_held = d == key_dir and frame - key_last <= TAP\n    key_dir = d\n    key_last = frame\n    wheel()\n    return\nif k == \"1\":\n    set_mode(\"you\")\nelif k == \"2\":\n    set_mode(\"ai\")\nelif k == \"c\":\n    set_mode(\"coach\")\nelif k == \"t\":\n    train_clicked(None)\nelif k == \"p\":\n    paused = not paused\n    show_status()\nelif k == \"r\":\n    new_road()\n    render(False)"
+    },
+    "drive_clicked": {
+      "args": "button",
+      "body": "set_mode(\"you\")"
+    },
+    "ai_clicked": {
+      "args": "button",
+      "body": "set_mode(\"ai\")"
+    },
+    "coach_clicked": {
+      "args": "button",
+      "body": "set_mode(\"coach\")"
+    },
+    "train_clicked": {
+      "args": "button",
+      "body": "flush()\nmodel_label.text = \"Training...\"\ntrain(40)\nstraighten()"
+    },
+    "forget_clicked": {
+      "args": "button",
+      "body": "global net, trained_acc, count\nnet = None\ntrained_acc = 0\npending.clear()\ncount = 0\nsave_all()\ntry:\n    import os\n    os.remove(folder + \"/car.bnn3\")\nexcept OSError:\n    pass\nset_mode(\"you\")"
+    },
+    "closing": {
+      "args": "win",
+      "body": "flush()\nsave_all()"
+    }
+  }
+}

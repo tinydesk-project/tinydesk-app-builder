@@ -1,0 +1,224 @@
+{
+  "version": 1,
+  "name": "local_ai",
+  "screen": {
+    "w": 80,
+    "h": 25
+  },
+  "board": 32000,
+  "theme": "dark",
+  "windows": [
+    {
+      "id": "window_1",
+      "name": "win",
+      "title": "Local AI",
+      "w": 76,
+      "h": 22,
+      "x": null,
+      "y": null,
+      "resizable": false,
+      "fullscreen": false,
+      "events": {
+        "on_ready": "start"
+      },
+      "timers": [],
+      "widgets": [
+        {
+          "id": "chat",
+          "type": "list",
+          "name": "chat",
+          "x": 1,
+          "y": 0,
+          "w": 72,
+          "h": 15,
+          "text": "",
+          "checked": false,
+          "secret": false,
+          "value": 65,
+          "fg": -1,
+          "bg": -1,
+          "visible": true,
+          "events": {},
+          "page": "main",
+          "goToPage": null,
+          "items": [
+            "Local AI is waking up..."
+          ],
+          "paint": []
+        },
+        {
+          "id": "status",
+          "type": "label",
+          "name": "status",
+          "x": 1,
+          "y": 15,
+          "w": 72,
+          "h": 4,
+          "text": "Loading...",
+          "checked": false,
+          "secret": false,
+          "value": 65,
+          "fg": 244,
+          "bg": -1,
+          "visible": true,
+          "events": {},
+          "page": "main",
+          "goToPage": null,
+          "items": [
+            "First item",
+            "Second item",
+            "Third item"
+          ],
+          "paint": []
+        },
+        {
+          "id": "prompt",
+          "type": "textbox",
+          "name": "prompt",
+          "x": 1,
+          "y": 17,
+          "w": 50,
+          "h": 4,
+          "text": "",
+          "checked": false,
+          "secret": false,
+          "value": 65,
+          "fg": -1,
+          "bg": -1,
+          "visible": true,
+          "events": {
+            "on_enter": "send"
+          },
+          "page": "main",
+          "goToPage": null,
+          "items": [
+            "First item",
+            "Second item",
+            "Third item"
+          ],
+          "paint": []
+        },
+        {
+          "id": "send_button",
+          "type": "button",
+          "name": "send_button",
+          "x": 53,
+          "y": 17,
+          "w": 18,
+          "h": 4,
+          "text": "Send",
+          "checked": false,
+          "secret": false,
+          "value": 65,
+          "fg": -1,
+          "bg": -1,
+          "visible": true,
+          "events": {
+            "on_click": "send_clicked"
+          },
+          "page": "main",
+          "goToPage": null,
+          "items": [
+            "First item",
+            "Second item",
+            "Third item"
+          ],
+          "paint": []
+        },
+        {
+          "id": "teach_button",
+          "type": "button",
+          "name": "teach_button",
+          "x": 62,
+          "y": 17,
+          "w": 18,
+          "h": 4,
+          "text": "Teach",
+          "checked": false,
+          "secret": false,
+          "value": 65,
+          "fg": -1,
+          "bg": -1,
+          "visible": true,
+          "events": {
+            "on_click": "teach_clicked"
+          },
+          "page": "main",
+          "goToPage": null,
+          "items": [
+            "First item",
+            "Second item",
+            "Third item"
+          ],
+          "paint": []
+        },
+        {
+          "id": "hint",
+          "type": "label",
+          "name": "hint",
+          "x": 1,
+          "y": 19,
+          "w": 72,
+          "h": 4,
+          "text": "Enter sends. Unknown? Type its answer, press Teach. /help",
+          "checked": false,
+          "secret": false,
+          "value": 65,
+          "fg": 244,
+          "bg": -1,
+          "visible": true,
+          "events": {},
+          "page": "main",
+          "goToPage": null,
+          "items": [
+            "First item",
+            "Second item",
+            "Third item"
+          ],
+          "paint": []
+        }
+      ],
+      "pages": [
+        {
+          "id": "main",
+          "name": "Main"
+        }
+      ],
+      "initialPage": "main",
+      "tabs": {
+        "enabled": false,
+        "row": -1
+      }
+    }
+  ],
+  "handlers": {
+    "start": {
+      "args": "win",
+      "body": "global brain\nimport localai\nstatus.text = \"Training the network on this device...\"\nbrain = localai.Brain()\nchat.items = []\nsay(\"AI\", brain.start())\nsay(\"AI\", \"Hi! I'm a small neural network running right here. Ask me something, or type help.\")\nstatus.text = brain.status()\nprompt.focus()"
+    },
+    "say": {
+      "args": "who, text",
+      "body": "import localai\nlines = localai.wrap(text, 70 - len(who) - 2)\nitems = chat.items\nif len(items) > 300:\n    chat.items = items[-200:]\nfor i, line in enumerate(lines):\n    chat.append((who + \": \" if i == 0 else \" \" * (len(who) + 2)) + line)\nchat.selected = len(chat.items) - 1"
+    },
+    "send": {
+      "args": "textbox",
+      "body": "text = prompt.text.strip()\nif not text:\n    return\nprompt.text = \"\"\nsay(\"You\", text)\nif text.startswith(\"/\") and text[1:].split(\" \")[0].lower() in (\"teach\", \"forget\", \"retrain\"):\n    status.text = \"Training the network on this device...\"\nsay(\"AI\", brain.reply(text))\nstatus.text = brain.status()"
+    },
+    "send_clicked": {
+      "args": "button",
+      "body": "send(prompt)\nprompt.focus()"
+    },
+    "teach_clicked": {
+      "args": "button",
+      "body": "answer = prompt.text.strip()\nif answer and brain.pending:\n    say(\"You\", \"(teaching) \" + answer)\n    prompt.text = \"\"\n    status.text = \"Training the network on this device...\"\nsay(\"AI\", brain.teach_pending(answer))\nstatus.text = brain.status()\nprompt.focus()"
+    }
+  },
+  "modules": [
+    "localai"
+  ],
+  "options": {
+    "embedDesign": true,
+    "keepUnusedHandlers": false
+  },
+  "knownNames": []
+}
